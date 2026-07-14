@@ -22,6 +22,7 @@ export const routeProtection = async (req, res, next) => {
     const user = await prisma.user.findUnique({
       where: { id: decodedToken.id },
       select: {
+        id: true,
         username: true,
         email: true,
       },
@@ -43,4 +44,3 @@ export const routeProtection = async (req, res, next) => {
       .json({ status: 'rejected', message: 'Not authorized, invalid token' });
   }
 };
-

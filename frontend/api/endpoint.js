@@ -1,40 +1,35 @@
 import axios from "axios";
 export const baseURL = import.meta.env.VITE_SERVER_URL;
 
+
+const api = axios.create({
+  baseURL,
+  withCredentials: true,
+});
+
 export const logout = async () => {
-  return await axios.post(`${baseURL}/api/auth/logout`);
+  return await api.post("/api/auth/logout");
 };
 
 export const login = async (email, password) => {
-  try {
-    const loggedUser = await axios.post(`${baseURL}/api/auth/login`, {
-      email,
-      password,
-    });
-    return loggedUser.data.data;
-  } catch (err) {
-    console.log(err);
-  }
+  const loggedUser = await api.post("/api/auth/login", {
+    email,
+    password,
+  });
+  return loggedUser.data.data;
 };
 
 export const register = async (username, email, password) => {
-  try {
-    const registeredUser = await axios.post(`${baseURL}/api/auth/register`, {
-      username,
-      email,
-      password,
-    });
+  const registeredUser = await api.post("/api/auth/register", {
+    username,
+    email,
+    password,
+  });
 
-    return registeredUser.data.data;
-  } catch (err) {
-    console.log(err);
-  }
+  return registeredUser.data.data;
 };
 
 export const getUser = async () => {
-  try {
-    return await axios.get("/api/auth/me");
-  } catch (err) {
-    console.error(err);
-  }
+  const user = await api.get("/api/auth/me");
+  return user.data.data;
 };

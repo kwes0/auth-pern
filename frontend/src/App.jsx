@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
 import {
   BrowserRouter as Router,
   Routes,
@@ -13,8 +12,6 @@ import Register from "./pages/Register";
 import NotFound from "./components/NotFound";
 import { getUser } from "../api/endpoint";
 
-axios.defaults.withCredentials = true; //This is supposed to hold for logged in user. Assign the cookie options sent to the account.
-
 function App() {
   const [user, setUser] = useState(null);
   const [error, setError] = useState("");
@@ -23,8 +20,9 @@ function App() {
   useEffect(() => {
     const fetchUser = async () => {
       try {
-        const res = getUser();
-        setUser(res.data);
+        const loggedInUser = await getUser();
+        console.log(loggedInUser)
+        setUser(loggedInUser);
       } catch (err) {
         setUser(null);
         setError(err)
